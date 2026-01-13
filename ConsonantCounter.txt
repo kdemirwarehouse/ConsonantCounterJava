@@ -1,0 +1,31 @@
+  public class ConsonantCounter {
+
+    public static void main(String[] args) {
+        String word = "Ropdöşambır";
+
+        System.out.println(
+                "Number of consonants: " + countConsonants(word)
+        );
+    }
+
+    /**
+     * Counts the number of consonant letters in a given word.
+     *
+     * @param word the input string
+     * @return number of consonant characters
+     */
+    static int countConsonants(String word) {
+        int counter = 0;
+
+        // Turkish vowels
+        String vowels = "aeıioöuü";
+
+        for (char c : word.toLowerCase().toCharArray()) {
+            if (!vowels.contains(String.valueOf(c))) {
+                counter++;
+            }
+        }
+
+        return counter;
+    }
+}
